@@ -59,4 +59,4 @@ if __name__ == "__main__":
     import json
     with open("splits.json", "r") as f:
         splits = json.load(f)
-    generate_report_figure(splits["train"][0])
+    generate_report_figure(splits["test"][0])

@@ -34,7 +34,6 @@ if uploaded_file is not None:
         st.subheader("2. Canny Edge Detection")
         mask_canny = canny.predict(color_np, resolution="full")
         st.image(mask_canny, clamp=True, use_container_width=True)
-        st.info("Waiting for Role 2 to push `methods/canny.py`!")
         
     with col3:
         st.subheader("3. U-Net (Learned)")
