@@ -2,8 +2,11 @@
 
 Role 4 maintains the interactive Canny/U-Net demo and creates comparison
 figures for the report. Use the shared setup in `SETUP.md` before running in
-Colab. The trained full-resolution U-Net checkpoint must be available on
-Drive; if it is stored elsewhere, set `UNET_CKPT_DIR` to its folder.
+Colab. For Streamlit deployment, the full-resolution checkpoint
+`checkpoints/unet_full_best.pt` was added to the repository with the model
+owner's permission. The demo uses the full-resolution model, and the U-Net
+loader finds this checkpoint in the repository automatically. Set
+`UNET_CKPT_DIR` only if you store it somewhere else.
 
 ## Interactive demo
 
@@ -32,6 +35,13 @@ Create a comparison figure for the first image or several:
 ```bash
 python make_figures.py --resolution full
 python make_figures.py --resolution full --count 10
+```
+
+For the purposes of our project, and formatting our figures folder, we will use the following commands to generate figures for each resolution:
+```bash
+python3 make_figures.py --resolution full --count 50 --figures-dir figures/full
+python3 make_figures.py --resolution half --count 50 --figures-dir figures/half
+python3 make_figures.py --resolution quarter --count 50 --figures-dir figures/quarter
 ```
 
 To select particular images, pass IDs that have saved predictions for both

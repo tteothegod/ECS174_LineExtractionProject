@@ -20,22 +20,23 @@ if uploaded_file is not None:
 
     if color_np.shape[:2] != (512, 512):
         color_np = cv2.resize(color_np, (512, 512), interpolation=cv2.INTER_AREA)
+    color_np = np.clip(color_np, 0.0, 1.0)
 
     col1, col2, col3 = st.columns(3)
 
     with col1:
         st.subheader("1. Input Image")
-        st.image(color_np, use_container_width=True)
+        st.image(color_np, width="stretch")
 
     with col2:
         st.subheader("2. Canny Edge Detection")
         mask_canny = canny.predict(color_np, resolution="full")
-        st.image(1.0 - mask_canny, clamp=True, use_container_width=True)
+        st.image(1.0 - mask_canny, clamp=True, width="stretch")
 
     with col3:
         st.subheader("3. U-Net (Learned)")
         mask_unet = unet.predict(color_np, resolution="full")
-        st.image(1.0 - mask_unet, clamp=True, use_container_width=True)
+        st.image(1.0 - mask_unet, clamp=True, width="stretch")
 
     st.caption(
         "Prediction panels use black for likely line pixels and white for background. "
